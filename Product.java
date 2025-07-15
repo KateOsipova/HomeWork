@@ -1,10 +1,10 @@
 public class Product {
-    String title;
-    String productionDate;
-    String producer;
-    String country;
-    int price;
-    boolean status;
+    private String title;
+    private String productionDate;
+    private String producer;
+    private String country;
+    private int price;
+    private boolean status;
 
     public Product(String title, String productionDate, String producer, String country, int price, boolean status) {
         this.title = title;
