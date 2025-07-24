@@ -1,27 +1,25 @@
 package com;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.testng.annotations.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.testng.Assert.*;
 
-class CompareTest {
-    @Test
-    @DisplayName("Сравнение двух целых чисел")
+public class CompareTest {
+    @Test(description = "Сравнение двух целых чисел")
     public void testCompareNumbersPositive() {
-        assertEquals("1 меньше 5", Compare.compareNumbers(1, 5));
-        assertEquals("-1 меньше 5", Compare.compareNumbers(-1, 5));
-        assertEquals("0 меньше 5", Compare.compareNumbers(0, 5));
-        assertEquals("-1 меньше 0", Compare.compareNumbers(-1, 0));
-        assertEquals("-2 меньше -1", Compare.compareNumbers(-2, -1));
-        assertEquals("5 больше 1", Compare.compareNumbers(5, 1));
-        assertEquals("5 больше -1", Compare.compareNumbers(5, -1));
-        assertEquals("5 больше 0", Compare.compareNumbers(5, 0));
-        assertEquals("0 больше -1", Compare.compareNumbers(0, -1));
-        assertEquals("-1 больше -2", Compare.compareNumbers(-1, -2));
-        assertEquals("Числа равны.", Compare.compareNumbers(1, 1));
-        assertEquals("Числа равны.", Compare.compareNumbers(-1, -1));
-        assertEquals("Числа равны.", Compare.compareNumbers(0, 0));
+        assertEquals(Compare.compareNumbers(1, 5), "1 меньше 5");
+        assertEquals(Compare.compareNumbers(-1, 5), "-1 меньше 5");
+        assertEquals(Compare.compareNumbers(0, 5), "0 меньше 5");
+        assertEquals(Compare.compareNumbers(-1, 0), "-1 меньше 0");
+        assertEquals(Compare.compareNumbers(-2, -1), "-2 меньше -1");
+        assertEquals(Compare.compareNumbers(5, 1), "5 больше 1");
+        assertEquals(Compare.compareNumbers(5, -1), "5 больше -1");
+        assertEquals(Compare.compareNumbers(5, 0), "5 больше 0");
+        assertEquals(Compare.compareNumbers(0, -1), "0 больше -1");
+        assertEquals(Compare.compareNumbers(-1, -2), "-1 больше -2");
+        assertEquals(Compare.compareNumbers(1, 1), "Числа равны.");
+        assertEquals(Compare.compareNumbers(-1, -1), "Числа равны.");
+        assertEquals(Compare.compareNumbers(0, 0), "Числа равны.");
     }
 
 }
