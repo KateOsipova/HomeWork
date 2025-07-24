@@ -1,27 +1,32 @@
 package com;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class CompareTest {
-    @Test
-    @DisplayName("Сравнение двух целых чисел")
-    public void testCompareNumbersPositive() {
-        assertEquals("1 меньше 5", Compare.compareNumbers(1, 5));
-        assertEquals("-1 меньше 5", Compare.compareNumbers(-1, 5));
-        assertEquals("0 меньше 5", Compare.compareNumbers(0, 5));
-        assertEquals("-1 меньше 0", Compare.compareNumbers(-1, 0));
-        assertEquals("-2 меньше -1", Compare.compareNumbers(-2, -1));
-        assertEquals("5 больше 1", Compare.compareNumbers(5, 1));
-        assertEquals("5 больше -1", Compare.compareNumbers(5, -1));
-        assertEquals("5 больше 0", Compare.compareNumbers(5, 0));
-        assertEquals("0 больше -1", Compare.compareNumbers(0, -1));
-        assertEquals("-1 больше -2", Compare.compareNumbers(-1, -2));
-        assertEquals("Числа равны.", Compare.compareNumbers(1, 1));
-        assertEquals("Числа равны.", Compare.compareNumbers(-1, -1));
-        assertEquals("Числа равны.", Compare.compareNumbers(0, 0));
+
+    @DisplayName("Сравнение двух целых чисел, a < b")
+    @ParameterizedTest
+    @CsvSource({"-1,5", "0,5", "-1,0", "-2,-1"})
+    public void testCompareNumbersPositive(int a, int b) {
+        assertEquals("a < b", Compare.compareNumbers(a, b));
+    }
+
+    @DisplayName("Сравнение двух целых чисел, a > b")
+    @ParameterizedTest
+    @CsvSource({"5,-1", "5,1", "5,0", "0,-1", "-1,-2"})
+    public void testCompareNumbersNegative(int a, int b) {
+        assertEquals("a > b", Compare.compareNumbers(a, b));
+    }
+
+    @DisplayName("Сравнение двух целых чисел, a = b")
+    @ParameterizedTest
+    @CsvSource({"5,5", "1,1", "0,0", "-1,-1", "-2,-2"})
+    public void testCompareNumbersEquals(int a, int b) {
+        assertEquals("a = b", Compare.compareNumbers(a, b));
     }
 
 }
