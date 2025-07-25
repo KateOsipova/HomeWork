@@ -3,11 +3,11 @@ package com;
 public class Compare {
     public static String compareNumbers(int a, int b) {
         if (a > b) {
-            return a + " больше " + b;
+            return "a > b";
         } else if (b > a) {
-            return a + " меньше " + b;
+            return "a < b";
         } else {
-            return "Числа равны.";
+            return "a = b";
         }
     }
 }
