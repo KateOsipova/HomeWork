@@ -1,0 +1,113 @@
+package com;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class BaseTestMts {
+    private WebDriver driver;
+    private BasePage basePage;
+    public static final String URL = "http://mts.by";
+
+    @BeforeEach
+    public void createDriver() {
+        System.setProperty("webdriver.chrome.driver", "src/main/resources/chromedriver.exe");
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get(URL);
+        basePage = new BasePage(driver);
+        WebElement acceptButton = driver.findElement(By.xpath("//button[contains(text(),'Принять')]"));
+        if (acceptButton.isDisplayed()) {
+            acceptButton.click();
+        }
+    }
+
+    @Test
+    public void checkTheNameOfTheBlock() {
+        String expectNameOfTheBlock = "Онлайн пополнение\n" +
+                "без комиссии";
+        assertNotNull(basePage.getTheNameOfTheBlockElement(), "Название блока не найдено.");
+        assertTrue(basePage.getTheNameOfTheBlock().equals(expectNameOfTheBlock), "Название блока не совпадает.");
+    }
+
+    @Test
+    public void checkLogos() {
+        assertTrue(basePage.getLogoVisa().isDisplayed(), "Логотип 'Visa' отсутствует.");
+        assertTrue(basePage.getLogoVerifiedByVisa().isDisplayed(), "Логотип 'Verified By Visa' отсутствует.");
+        assertTrue(basePage.getLogoMasterCard().isDisplayed(), "Логотип 'MasterCard' отсутствует.");
+        assertTrue(basePage.getLogoMasterCardSecureCode().isDisplayed(), "Логотип 'MasterCard SecureCode' отсутствует.");
+        assertTrue(basePage.getLogoBelcard().isDisplayed(), "Логотип 'Белкарт' отсутствует.");
+    }
+
+    @Test
+    public void checkTheLink() {
+        assertTrue(basePage.getLink().isDisplayed(), "Ссылка 'Подробнее о сервисе' не отображается.");
+        basePage.clickLink();
+        assertTrue(basePage.equalsCurrentToExpectedUrl(), "Переход по ссылке 'Подробнее о сервисе' не произошел.");
+    }
+
+    @Test
+    public void checkTheButtonContinue() {
+        basePage.enterPhoneNumber();
+        basePage.enterAmount();
+        assertTrue(basePage.buttonContinueEnabled(), "Кнопка 'Продолжить' должна быть  активна.");
+        basePage.clickContinueButton();
+        assertNotNull(basePage.paymentFormDisplayed(), "Форма оплаты не появилась.");
+    }
+
+    @Test
+    public void testPlaceholders() {
+        basePage.checkPlaceholders("Услуги связи", Map.of(
+                "connection-phone", "Номер телефона",
+                "connection-sum", "Сумма",
+                "connection-email", "E-mail для отправки чека"));
+
+        basePage.checkPlaceholders("Домашний интернет", Map.of(
+                "internet-phone", "Номер абонента",
+                "internet-sum", "Сумма",
+                "internet-email", "E-mail для отправки чека"));
+
+        basePage.checkPlaceholders("Рассрочка", Map.of(
+                "score-instalment", "Номер счета на 44",
+                "instalment-sum", "Сумма",
+                "instalment-email", "E-mail для отправки чека"));
+
+        basePage.checkPlaceholders("Задолженность", Map.of(
+                "score-arrears", "Номер счета на 2073",
+                "arrears-sum", "Сумма",
+                "arrears-email", "E-mail для отправки чека"));
+    }
+
+    @Test
+    public void testPaymentForm() {
+        checkTheButtonContinue();
+        assertTrue(basePage.getAmountText().equals("10.00 BYN"), "Некорректное отображение суммы в открывшемся окне.");
+        assertTrue(basePage.getAmountButtonText().equals("Оплатить 10.00 BYN"), "Некорректное отображение суммы на кнопке.");
+        assertTrue(basePage.getDisplayedPhone().contains("297777777"), "Некорректное отображение номера телефона в открывшемся окне.");
+        assertTrue(basePage.getCardNumberPlaceholder().equals("Номер карты"), "В незаполненном поле для ввода реквизитов карты" +
+                " ожидается надпись 'Номер карты'.");
+        assertTrue(basePage.getValidityPeriodPlaceholder().equals("Срок действия"), "В незаполненном поле для ввода реквизитов карты " +
+                "ожидается надпись 'Срок действия'.");
+        assertTrue(basePage.getCvcPlaceholder().equals("CVC"), "В незаполненном поле для ввода реквизитов карты " +
+                "ожидается надпись 'CVC'.");
+        assertTrue(basePage.getNameAndSurnamePlaceholder().equals("Имя и фамилия на карте"), "В незаполненном поле для ввода реквизитов карты " +
+                "ожидается надпись 'Имя и фамилия на карте'.");
+        assertTrue(basePage.getPaymentIconsCount() == 5, "Ожидалось 5 иконок платежных систем.");
+    }
+
+    @AfterEach
+    public void close() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}
