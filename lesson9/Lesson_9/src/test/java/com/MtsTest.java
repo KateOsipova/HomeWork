@@ -3,6 +3,7 @@ package com;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -34,6 +35,7 @@ public class MtsTest {
     }
 
     @Test
+    @DisplayName("Проверка названия блока «Онлайн пополнение без комиссии»")
     public void checkTheNameOfTheBlock() {
         String expectNameOfTheBlock = "Онлайн пополнение\n" +
                 "без комиссии";
@@ -46,6 +48,7 @@ public class MtsTest {
     }
 
     @Test
+    @DisplayName("Проверка наличия логотипов платёжных систем")
     public void checkLogos() {
         By logoVisaLocator = By.xpath("//img[@alt='Visa']");
         By logoVerifiedByVisaLocator = By.xpath("//img[@alt='Verified By Visa']");
@@ -67,6 +70,7 @@ public class MtsTest {
     }
 
     @Test
+    @DisplayName("Проверка работы ссылки «Подробнее о сервисе»")
     public void checkTheLink() {
         By linkLocator = By.xpath("//a[@href='/help/poryadok-oplaty-i-bezopasnost-internet-platezhey/']");
         String expectedUrl = "https://www.mts.by/help/poryadok-oplaty-i-bezopasnost-internet-platezhey/";
@@ -79,6 +83,7 @@ public class MtsTest {
     }
 
     @Test
+    @DisplayName("Заполнение полей и проверка работы кнопки «Продолжить»")
     public void checkTheButtonContinue() {
         String testNumberPhone = "297777777";
         String testAmount = "10";
