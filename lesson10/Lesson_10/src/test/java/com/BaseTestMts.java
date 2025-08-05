@@ -3,6 +3,7 @@ package com;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -33,6 +34,7 @@ public class BaseTestMts {
     }
 
     @Test
+    @DisplayName("Проверка названия блока «Онлайн пополнение без комиссии»")
     public void checkTheNameOfTheBlock() {
         String expectNameOfTheBlock = "Онлайн пополнение\n" +
                 "без комиссии";
@@ -41,6 +43,7 @@ public class BaseTestMts {
     }
 
     @Test
+    @DisplayName("Проверка наличия логотипов платёжных систем")
     public void checkLogos() {
         assertTrue(basePage.getLogoVisa().isDisplayed(), "Логотип 'Visa' отсутствует.");
         assertTrue(basePage.getLogoVerifiedByVisa().isDisplayed(), "Логотип 'Verified By Visa' отсутствует.");
@@ -50,6 +53,7 @@ public class BaseTestMts {
     }
 
     @Test
+    @DisplayName("Проверка работы ссылки «Подробнее о сервисе»")
     public void checkTheLink() {
         assertTrue(basePage.getLink().isDisplayed(), "Ссылка 'Подробнее о сервисе' не отображается.");
         basePage.clickLink();
@@ -57,6 +61,7 @@ public class BaseTestMts {
     }
 
     @Test
+    @DisplayName("Заполнение полей и проверка работы кнопки «Продолжить»")
     public void checkTheButtonContinue() {
         basePage.enterPhoneNumber();
         basePage.enterAmount();
@@ -66,6 +71,8 @@ public class BaseTestMts {
     }
 
     @Test
+    @DisplayName("Проверка надписей в незаполненных полях каждого варианта оплаты услуг: услуги связи, домашний интернет, рассрочка, " +
+            "задолженность")
     public void testPlaceholders() {
         basePage.checkPlaceholders("Услуги связи", Map.of(
                 "connection-phone", "Номер телефона",
@@ -89,6 +96,8 @@ public class BaseTestMts {
     }
 
     @Test
+    @DisplayName("Проверка корректности отображения суммы (в том числе на кнопке), номера телефона, а также надписей в незаполненных " +
+            "полях для ввода реквизитов карты, наличия иконок платёжных систем для варианта «Услуги связи»")
     public void testPaymentForm() {
         checkTheButtonContinue();
         assertTrue(basePage.getAmountText().equals("10.00 BYN"), "Некорректное отображение суммы в открывшемся окне.");
