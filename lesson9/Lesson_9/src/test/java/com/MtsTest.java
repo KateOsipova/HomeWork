@@ -1,5 +1,6 @@
 package com;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,8 +20,8 @@ public class MtsTest {
     public static final String URL = "http://mts.by";
 
     @BeforeEach
-    public void createDriver() {
-        System.setProperty("webdriver.chrome.driver", "src/main/resources/chromedriver/chromedriver.exe");
+    public void setUp() {
+        WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         wait = new WebDriverWait(driver, 5);
         driver.manage().window().maximize();
@@ -57,6 +58,7 @@ public class MtsTest {
         WebElement logoMasterCard = driver.findElement(logoMasterCardLocator);
         WebElement logoMasterCardSecureCode = driver.findElement(logoMasterCardSecureCodeLocator);
         WebElement logoBelcard = driver.findElement(logoBelcardLocator);
+
         assertTrue(logoVisa.isDisplayed(), "Логотип 'Visa' отсутствует.");
         assertTrue(logoVerifiedByVisa.isDisplayed(), "Логотип 'Verified By Visa' отсутствует.");
         assertTrue(logoMasterCard.isDisplayed(), "Логотип 'MasterCard' отсутствует.");
