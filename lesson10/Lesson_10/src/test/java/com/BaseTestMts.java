@@ -22,8 +22,7 @@ public class BaseTestMts {
 
     @BeforeEach
     public void setUp() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
+        driver = WebDriverManager.chromedriver().create();
         driver.manage().window().maximize();
         driver.get(URL);
         basePage = new BasePage(driver);
