@@ -1,10 +1,7 @@
 package com;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,22 +11,28 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class MtsTest {
     private WebDriver driver;
     private WebDriverWait wait;
     public static final String URL = "http://mts.by";
 
-    @BeforeEach
+    @BeforeAll
     public void setUp() {
         driver = WebDriverManager.chromedriver().create();
         wait = new WebDriverWait(driver, 5);
-        driver.manage().window().maximize();
         driver.get(URL);
-        //Динамически появляющееся согласие на обработку файлов cookie
+        driver.manage().window().maximize();
+
         WebElement acceptButton = driver.findElement(By.xpath("//button[contains(text(),'Принять')]"));
         if (acceptButton.isDisplayed()) {
             acceptButton.click();
         }
+    }
+
+    @BeforeEach
+    public void openHomePage() {
+        driver.get(URL);
     }
 
     @Test
@@ -102,7 +105,7 @@ public class MtsTest {
         assertNotNull(paymentForm, "Форма оплаты не появилась.");
     }
 
-    @AfterEach
+    @AfterAll
     public void close() {
         if (driver != null) {
             driver.quit();
