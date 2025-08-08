@@ -1,10 +1,7 @@
 package com;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -13,22 +10,28 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 
 public class BaseMtsTest {
     private WebDriver driver;
     private BasePage basePage;
     public static final String URL = "http://mts.by";
-
-    @BeforeEach
+    @BeforeAll
     public void setUp() {
         driver = WebDriverManager.chromedriver().create();
         driver.manage().window().maximize();
         driver.get(URL);
         basePage = new BasePage(driver);
+
         WebElement acceptButton = driver.findElement(By.xpath("//button[contains(text(),'Принять')]"));
         if (acceptButton.isDisplayed()) {
             acceptButton.click();
         }
+    }
+
+    @BeforeEach
+    public void openHomePage() {
+        driver.get(URL);
     }
 
     @Test
@@ -112,7 +115,7 @@ public class BaseMtsTest {
         assertTrue(basePage.getPaymentIconsCount() == 5, "Ожидалось 5 иконок платежных систем.");
     }
 
-    @AfterEach
+    @AfterAll
     public void close() {
         if (driver != null) {
             driver.quit();
