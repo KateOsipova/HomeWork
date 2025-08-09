@@ -1,79 +1,84 @@
 package com;
 
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ArithmeticOperationsTest {
-    @Test
+
     @DisplayName("Сложение двух чисел")
-    public void testSumPositive() {
-        assertEquals(2, ArithmeticOperations.sum(1, 1));
-        assertEquals(11, ArithmeticOperations.sum(4, 7));
-        assertEquals(4, ArithmeticOperations.sum(4, 0));
-        assertEquals(0, ArithmeticOperations.sum(0, 0));
-        assertEquals(-3, ArithmeticOperations.sum(4, -7));
-        assertEquals(-1, ArithmeticOperations.sum(0, -1));
-        assertEquals(-2, ArithmeticOperations.sum(-1, -1));
+    @ParameterizedTest
+    @CsvSource({
+            "1, 1, 2",
+            "4, 7, 11",
+            "4, 0, 4",
+            "0, 0, 0",
+            "4, -7, -3",
+            "0, -1, -1",
+            "-1, -1, -2"
+    })
+    void testSumPositive(int a, int b, int expected) {
+        assertEquals(expected, ArithmeticOperations.sum(a, b));
     }
-
-    @Test
     @DisplayName("Вычитание двух чисел")
-    public void testDifferencePositive() {
-        assertEquals(0, ArithmeticOperations.difference(1, 1));
-        assertEquals(-3, ArithmeticOperations.difference(4, 7));
-        assertEquals(3, ArithmeticOperations.difference(7, 4));
-        assertEquals(4, ArithmeticOperations.difference(4, 0));
-        assertEquals(0, ArithmeticOperations.difference(0, 0));
-        assertEquals(11, ArithmeticOperations.difference(4, -7));
-        assertEquals(1, ArithmeticOperations.difference(0, -1));
-        assertEquals(0, ArithmeticOperations.difference(-1, -1));
+    @ParameterizedTest
+    @CsvSource({
+            "1, 1, 0",
+            "4, 7, -3",
+            "7, 4, 3",
+            "4, 0, 4",
+            "0, 0, 0",
+            "4, -7, 11",
+            "0, -1, 1",
+            "-1, -1, 0"
+    })
+    void testDifferencePositive(int a, int b, int expected) {
+        assertEquals(expected, ArithmeticOperations.difference(a, b));
     }
 
-    @Test
     @DisplayName("Умножение двух чисел")
-    public void testMultiplicationPositive() {
-        assertEquals(1, ArithmeticOperations.multiplication(1, 1));
-        assertEquals(28, ArithmeticOperations.multiplication(4, 7));
-        assertEquals(28, ArithmeticOperations.multiplication(7, 4));
-        assertEquals(0, ArithmeticOperations.multiplication(4, 0));
-        assertEquals(0, ArithmeticOperations.multiplication(0, 4));
-        assertEquals(0, ArithmeticOperations.multiplication(0, 0));
-        assertEquals(-28, ArithmeticOperations.multiplication(4, -7));
-        assertEquals(-28, ArithmeticOperations.multiplication(-4, 7));
-        assertEquals(0, ArithmeticOperations.multiplication(0, -1));
-        assertEquals(1, ArithmeticOperations.multiplication(-1, -1));
+    @ParameterizedTest
+    @CsvSource({
+            "1, 1, 1",
+            "4, 7, 28",
+            "7, 4, 28",
+            "4, 0, 0",
+            "0, 4, 0",
+            "0, 0, 0",
+            "4, -7, -28",
+            "-4, 7, -28",
+            "0, -1, 0",
+            "-1, -1, 1"
+    })
+    void testMultiplicationPositive(int a, int b, int expected) {
+        assertEquals(expected, ArithmeticOperations.multiplication(a, b));
     }
 
-    @Test
     @DisplayName("Деление двух чисел, кроме деления на 0")
-    public void testDivisionPositive() {
-        assertEquals(1, ArithmeticOperations.division(1, 1));
-        assertEquals(0, ArithmeticOperations.division(0, 1));
-        assertEquals(10, ArithmeticOperations.division(10, 1));
-        assertEquals(5, ArithmeticOperations.division(10, 2));
-        assertEquals(-10, ArithmeticOperations.division(-10, 1));
-        assertEquals(-10, ArithmeticOperations.division(10, -1));
-        assertEquals(10, ArithmeticOperations.division(-10, -1));
-        assertEquals(0, ArithmeticOperations.division(0, -1));
+    @ParameterizedTest
+    @CsvSource({
+            "1, 1, 1",
+            "0, 1, 0",
+            "10, 1, 10",
+            "10, 2, 5",
+            "-10, 1, -10",
+            "10, -1, -10",
+            "-10, -1, 10",
+            "0, -1, 0"
+    })
+    void testDivisionPositive(int a, int b, int expected) {
+        assertEquals(expected, ArithmeticOperations.division(a, b));
     }
 
-    @Test
     @DisplayName("Деление на 0")
-    public void testDivisionNegative() {
+    @ParameterizedTest
+    @ValueSource(ints = {1, 0, -1})
+    void testDivisionNegative(int numerator) {
         try {
-            ArithmeticOperations.division(1, 0);
-        } catch (ArithmeticException e) {
-            assertEquals("На ноль делить нельзя.", e.getMessage());
-        }
-        try {
-            ArithmeticOperations.division(0, 0);
-        } catch (ArithmeticException e) {
-            assertEquals("На ноль делить нельзя.", e.getMessage());
-        }
-        try {
-            ArithmeticOperations.division(-1, 0);
+            ArithmeticOperations.division(numerator, 0);
         } catch (ArithmeticException e) {
             assertEquals("На ноль делить нельзя.", e.getMessage());
         }
